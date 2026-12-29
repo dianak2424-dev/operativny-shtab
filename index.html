@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f4f1ea">
+<title>Оперативный штаб — Одинокий Лидер</title>
+<style>
+:root{--paper:#f4f1ea;--surface:#fffdf9;--ink:#30372c;--muted:#666b5b;--olive:#67734c;--deep:#49563b;--gold:#a18a55;--line:#e4dfd4;--track:#eae7df;font-family:Arial,"Segoe UI",sans-serif;font-size:16px;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 92% 0%,#e8e7d8 0%,transparent 42%),var(--paper)}
+main{max-width:1070px;margin:auto;padding:36px 28px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-bottom:19px;border-bottom:1px solid #dcd7ca}.brand{font-size:13px;font-weight:700;letter-spacing:.11em;text-transform:uppercase}.brand b{color:var(--gold);font-size:23px;margin-right:12px}.period,.muted{color:var(--muted);font-size:13px}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:20px;margin:39px 0 28px}h1{font-size:clamp(32px,5vw,47px);letter-spacing:-.045em;line-height:1.12;margin:0 0 10px}p{margin:0}.subtitle{font-size:17px;color:var(--muted)}
+button{cursor:pointer;font:inherit}.copy{border:1px solid var(--olive);color:var(--surface);background:var(--deep);border-radius:8px;padding:13px 19px;font-size:15px;white-space:nowrap}.copy:hover{background:#37432b}.copy:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.overview{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:27px 30px 31px;box-shadow:0 10px 24px #3238250a}.overview-top{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:21px}.over-label{color:var(--muted);font-size:14px;margin-bottom:9px}.over-number{font-size:23px;font-weight:700}#percentage{font-size:38px;font-weight:700;color:var(--olive)}
+.bar{height:9px;background:var(--track);border-radius:20px;overflow:hidden}.bar>span{display:block;width:0;height:100%;background:var(--olive);border-radius:20px;transition:width .22s}
+.section{display:flex;justify-content:space-between;align-items:center;margin:32px 0 14px;gap:8px}.section h2{font-size:20px;margin:0}.section small{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:20px 21px 14px;box-shadow:0 8px 20px #39362708;min-width:0}.card-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}.monogram{width:43px;height:43px;display:grid;place-items:center;flex:none;border-radius:50%;border:1px solid #c5c6ae;background:#eeeede;color:var(--deep);font-size:13px;font-weight:700}.card-name{min-width:0;flex:1}.card-name h3{margin:0 0 4px;font-size:18px}.card-name p{font-size:12px;color:var(--muted)}.counter{color:var(--olive);font-size:13px;font-weight:700;white-space:nowrap}.card .bar{height:6px;margin-bottom:13px}
+.task{display:flex;gap:12px;align-items:flex-start;padding:11px 1px;border-bottom:1px solid #f0ede6;font-size:16px;line-height:1.45;cursor:pointer}.task:last-child{border-bottom:0}.task input{appearance:none;flex:none;margin:3px 0 0;width:19px;height:19px;border:1.5px solid #aeb5a3;border-radius:5px;cursor:pointer;display:grid;place-items:center}.task input:checked{background:var(--olive);border-color:var(--olive)}.task input:checked:after{content:"";width:9px;height:5px;border-left:2px solid white;border-bottom:2px solid white;transform:rotate(-45deg) translateY(-1px)}.task input:checked+.task-text{text-decoration:line-through;color:#868b7d}
+.card.complete{border-color:#b9c3aa;background:#fafbf6}.footer{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-top:24px;color:var(--muted);font-size:13px}.reset{border:none;background:none;text-decoration:underline;color:var(--deep);padding:4px 0}.notice{min-height:22px;color:var(--deep);font-size:13px;text-align:right;margin-top:8px}
+.error{border:1px solid #b97665;background:#fff9f6;padding:18px;border-radius:10px}
+@media(max-width:680px){main{padding:21px 16px}.hero{align-items:flex-start;flex-direction:column;gap:18px;margin:29px 0 22px}.cards{grid-template-columns:1fr}.overview{padding:20px}.card{padding:17px}.footer{align-items:flex-start}.period{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><main>
+<header class="top"><div class="brand"><b>✦</b>Одинокий Лидер</div><div class="period" id="period">Оперативный штаб</div></header>
+<div class="hero"><div><h1>Оперативный штаб</h1><p class="subtitle" id="subtitle">Текущие мини-задания</p></div><button id="copy" class="copy" type="button">▤ &nbsp;Копировать отчёт</button></div>
+<section class="overview" aria-label="Общий прогресс"><div class="overview-top"><div><div class="over-label">Общий прогресс</div><div class="over-number" id="total">Загрузка заданий…</div></div><div id="percentage">0%</div></div><div class="bar" id="overall" role="progressbar" aria-label="Общий прогресс" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div></section>
+<div class="notice" id="notice" role="status"></div><div class="section"><h2>Площадки и задачи</h2><small id="groups-count"></small></div>
+<section class="cards" id="cards" aria-label="Чек-листы"></section>
+<footer class="footer"><span>Отметки действуют до обновления страницы.</span><button class="reset" id="reset" type="button">Сбросить отметки</button></footer>
+</main><script>
+"use strict";
+let data={title:"",period:"",groups:[]},inputs=[];
+const $=id=>document.getElementById(id);
+function initialize(obj){
+ if(!obj||!Array.isArray(obj.groups))throw Error("Некорректный формат tasks.json");
+ data=obj;const groups=obj.groups;
+ $("period").textContent=obj.period||"Оперативный штаб";
+ $("subtitle").textContent=obj.title||"Текущие мини-задания";
+ const container=$("cards");container.replaceChildren();let total=0;
+ groups.forEach((g,gi)=>{
+  const card=document.createElement("article");card.className="card";
+  const head=document.createElement("header");head.className="card-head";
+  const mono=document.createElement("span");mono.className="monogram";mono.textContent=g.mark||"•";
+  const name=document.createElement("div");name.className="card-name";
+  const h3=document.createElement("h3");h3.textContent=g.name||"Без названия";
+  const note=document.createElement("p");note.textContent=g.note||"";
+  name.append(h3,note);const count=document.createElement("span");count.className="counter";head.append(mono,name,count);
+  const bar=document.createElement("div");bar.className="bar";bar.setAttribute("role","progressbar");bar.setAttribute("aria-label","Прогресс: "+g.name);bar.setAttribute("aria-valuemin","0");bar.setAttribute("aria-valuemax","100");bar.setAttribute("aria-valuenow","0");bar.append(document.createElement("span"));card.append(head,bar);
+  (g.tasks||[]).forEach((task,ti)=>{
+   const label=document.createElement("label");label.className="task";
+   const check=document.createElement("input");check.type="checkbox";check.autocomplete="off";check.id="t-"+gi+"-"+ti;
+   const span=document.createElement("span");span.className="task-text";span.textContent=String(task);
+   label.append(check,span);card.append(label);total++;
+  });container.append(card);
+ });
+ inputs=[...container.querySelectorAll("input")];
+ $("groups-count").textContent=groups.length+" разделов · "+total+" задач";update();
+}
+function update(){
+ const cards=[...$("cards").children];let completed=0;let total=0;
+ cards.forEach(card=>{
+  const checks=[...card.querySelectorAll("input")],done=checks.filter(i=>i.checked).length,n=checks.length,p=n?Math.round(done/n*100):0;
+  completed+=done;total+=n;card.querySelector(".counter").textContent=done+" / "+n;
+  const bar=card.querySelector(".bar");bar.setAttribute("aria-valuenow",p);bar.firstElementChild.style.width=p+"%";
+  card.classList.toggle("complete",n>0&&done===n);
+ });
+ const pct=total?Math.round(completed/total*100):0;
+ $("total").textContent=completed+" из "+total+" выполнено";$("percentage").textContent=pct+"%";
+ $("overall").setAttribute("aria-valuenow",pct);$("overall").firstElementChild.style.width=pct+"%";
+}
+function report(){
+ const lines=["Одинокий Лидер — "+(data.title||"Оперативный штаб"),data.period||"",$("total").textContent+" ("+$("percentage").textContent+")",""];
+ data.groups.forEach((g,gi)=>{lines.push(g.name);(g.tasks||[]).forEach((task,ti)=>lines.push(($("t-"+gi+"-"+ti).checked?"[x] ":"[ ] ")+task));lines.push("");});
+ return lines.join("\n").trim();
+}
+async function copyReport(){
+ if(!data.groups.length)return;const value=report();let copied=false;
+ try{await navigator.clipboard.writeText(value);copied=true}catch(e){
+  const area=document.createElement("textarea");area.value=value;area.style.position="fixed";area.style.opacity="0";document.body.append(area);area.select();try{copied=document.execCommand("copy")}catch(_){}area.remove();
+ }
+ if(copied)$("notice").textContent="Отчёт скопирован.";else window.prompt("Скопируйте отчёт:",value);
+}
+$("cards").addEventListener("change",()=>{update();$("notice").textContent=""});
+$("copy").addEventListener("click",copyReport);
+$("reset").addEventListener("click",()=>{inputs.forEach(i=>i.checked=false);update()});
+window.addEventListener("pageshow",e=>{if(e.persisted){inputs.forEach(i=>i.checked=false);update()}});
+fetch("./tasks.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).then(initialize).catch(e=>{
+ $("cards").innerHTML="";const msg=document.createElement("div");msg.className="error";msg.textContent="Не удалось загрузить список заданий. Проверьте tasks.json и обновите страницу."; $("cards").append(msg);$("total").textContent="Нет данных";console.error(e);
+});
+</script></body></html>
